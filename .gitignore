@@ -9,7 +9,7 @@ venv/
 *.tfstate
 *.tfstate.backup
 *.tfvars
-
+.terraform.lock.hcl
 # dbt
 dbt/target/
 dbt/dbt_packages/
