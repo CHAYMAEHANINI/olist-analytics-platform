@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: olist
+    schema: raw
+    config:
+      loaded_at_field: _ingested_at
+      freshness:
+        warn_after: {count: 2, period: day}
+    tables:
+      - name: orders
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: customers
+      - name: sellers
+      - name: products
+      - name: product_category_translation

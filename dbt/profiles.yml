@@ -1,0 +1,17 @@
+olist:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: olist-analytics-517519
+      dataset: dev
+      location: europe-west1
+      threads: 4
+    prod:
+      type: bigquery
+      method: oauth
+      project: olist-analytics-517519
+      dataset: marts
+      location: europe-west1
+      threads: 4
