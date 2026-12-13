@@ -1,0 +1,4 @@
+dbt-core==2.0.0rc15
+dbt-bigquery==1.10.3
+sqlfluff
+ruff

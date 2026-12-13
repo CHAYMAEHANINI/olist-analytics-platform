@@ -7,11 +7,15 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     GOOGLE_APPLICATION_CREDENTIALS: /gcloud/application_default_credentials.json
     PYTHONPATH: /opt/airflow
+    DBT_PROFILES_DIR: /opt/airflow/dbt
+    DBT_TARGET_PATH: /tmp/dbt_target
+    DBT_LOG_PATH: /tmp/dbt_logs
   volumes:
     - ./dags:/opt/airflow/dags
     - ./include:/opt/airflow/include
     - ../data:/opt/airflow/data
     - ./secrets:/gcloud:ro
+    - ../dbt:/opt/airflow/dbt
   depends_on:
     postgres:
       condition: service_healthy
