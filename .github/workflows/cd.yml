@@ -20,7 +20,7 @@ jobs:
   deploy-dbt:
     runs-on: ubuntu-latest
     env:
-      DBT_PROFILES_DIR: dbt
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
     steps:
       - uses: actions/checkout@v4
 

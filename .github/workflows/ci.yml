@@ -46,7 +46,7 @@ jobs:
   dbt:
     runs-on: ubuntu-latest
     env:
-      DBT_PROFILES_DIR: dbt
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
       DBT_CI_DATASET: dbt_ci_pr_${{ github.event.number }}
     steps:
       - uses: actions/checkout@v4
