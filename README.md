@@ -7,3 +7,5 @@ Olist sells through several sources (orders, payments, reviews, sellers). Data a
 
 ## Architecture
 (Add the diagram from docs/)
+
+CI test.

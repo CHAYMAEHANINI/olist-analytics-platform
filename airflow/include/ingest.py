@@ -1,7 +1,7 @@
 """Ingest Olist CSV files: local -> GCS -> BigQuery raw (idempotent)."""
 import argparse
 import logging
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from google.cloud import bigquery, storage
@@ -107,15 +107,15 @@ def add_metadata(bq, table_id, uri):
     """Add lineage columns after the load."""
     bq.query(f"ALTER TABLE `{table_id}` ADD COLUMN IF NOT EXISTS _ingested_at TIMESTAMP, "
              f"ADD COLUMN IF NOT EXISTS _source_file STRING").result()
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     bq.query(f"UPDATE `{table_id}` SET _ingested_at = TIMESTAMP('{now}'), "
              f"_source_file = '{uri}' WHERE TRUE").result()
 
 
 def check_table(bq, table_id, pk):
-    rows = list(bq.query(
+    rows = next(iter(bq.query(
         f"SELECT COUNT(*) AS n, COUNTIF({pk} IS NULL) AS null_pk FROM `{table_id}`"
-    ).result())[0]
+    ).result()))
     if rows.n == 0:
         raise ValueError(f"{table_id}: table is empty")
     if rows.null_pk > 0:
