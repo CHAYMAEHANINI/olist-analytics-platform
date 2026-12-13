@@ -24,3 +24,4 @@ airflow/.env
 .env
 data/
 airflow/secrets/
+dbt/.user.yml
