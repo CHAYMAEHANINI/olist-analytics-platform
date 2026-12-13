@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One row per real customer (customer_unique_id), with latest known location.
+    columns:
+      - name: customer_unique_id
+        data_tests: [unique, not_null]
+
+  - name: dim_sellers
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+
+  - name: dim_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: fct_orders
+    description: One row per order. Incremental with a 3-day lookback and MERGE on order_id.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_unique_id
+      - name: purchase_date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: items_revenue
+        data_tests: [positive_value]
+
+  - name: fct_order_items
+    description: One row per order item.
+    columns:
+      - name: order_item_key
+        data_tests: [unique, not_null]
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+      - name: seller_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
+      - name: price
+        data_tests: [positive_value]
+
+  - name: mart_daily_revenue
+    description: "Revenue = sum of item price on delivered orders, by purchase date. Freight excluded."
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: mart_customer_retention
+    columns:
+      - name: cohort_month
+        data_tests: [unique, not_null]
+
+  - name: mart_seller_performance
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+
+  - name: mart_delivery_by_state
+    columns:
+      - name: state
+        data_tests: [unique, not_null]
