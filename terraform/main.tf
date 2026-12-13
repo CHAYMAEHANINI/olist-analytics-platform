@@ -37,3 +37,8 @@ module "iam" {
   project_id      = var.project_id
   raw_bucket_name = module.gcs.raw_bucket_name
 }
+module "wif" {
+  source      = "./modules/wif"
+  project_id  = var.project_id
+  github_repo = var.github_repo
+}

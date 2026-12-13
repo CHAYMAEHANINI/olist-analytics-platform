@@ -14,3 +14,8 @@ variable "bq_datasets" {
   type        = list(string)
   default     = ["raw", "staging", "marts", "dev"]
 }
+variable "github_repo" {
+  description = "GitHub repository (owner/name) allowed to deploy"
+  type        = string
+  default     = "CHAYMAEHANINI/olist-analytics-platform"
+}
