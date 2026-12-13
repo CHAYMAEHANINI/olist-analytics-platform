@@ -14,11 +14,16 @@ resource "google_service_account" "ci" {
 }
 
 resource "google_project_iam_member" "ci_bq" {
-  for_each = toset(["roles/bigquery.dataEditor", "roles/bigquery.jobUser"])
-  project  = var.project_id
-  role     = each.value
-  member   = "serviceAccount:${google_service_account.ci.email}"
+  for_each = toset([
+    "roles/bigquery.dataEditor",
+    "roles/bigquery.jobUser",
+    "roles/bigquery.readSessionUser",
+  ])
+  project = var.project_id
+  role    = each.value
+  member  = "serviceAccount:${google_service_account.ci.email}"
 }
+
 
 resource "google_iam_workload_identity_pool" "github" {
   workload_identity_pool_id = "github-pool"

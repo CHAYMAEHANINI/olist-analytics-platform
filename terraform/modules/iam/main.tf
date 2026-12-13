@@ -34,7 +34,11 @@ resource "google_project_iam_member" "airflow_bq" {
 
 # dbt: read and write tables, run queries
 resource "google_project_iam_member" "dbt_bq" {
-  for_each = toset(["roles/bigquery.dataEditor", "roles/bigquery.jobUser"])
+  for_each = toset([
+    "roles/bigquery.dataEditor",
+    "roles/bigquery.jobUser",
+    "roles/bigquery.readSessionUser",
+  ])
   project  = var.project_id
   role     = each.value
   member   = "serviceAccount:${google_service_account.dbt.email}"
