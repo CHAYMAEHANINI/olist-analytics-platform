@@ -1,14 +1,12 @@
-from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 """Daily ingestion of Olist CSVs: local -> GCS -> BigQuery raw."""
 import os
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from airflow.decorators import dag, task
+from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 from google.cloud import bigquery, storage
-
-from include.ingest import (TABLES, add_metadata, check_table, load_to_bq,
-                            upload_to_gcs)
+from include.ingest import TABLES, add_metadata, check_table, load_to_bq, upload_to_gcs
 
 PROJECT = os.environ["GCP_PROJECT_ID"]
 BUCKET = os.environ["RAW_BUCKET"]
@@ -35,7 +33,7 @@ def ingest_olist():
         add_metadata(bq, table_id, uri)
         check_table(bq, table_id, pk)
 
-        ingest = ingest_table.expand(table=list(TABLES))
+    ingest = ingest_table.expand(table=list(TABLES))
 
     trigger_dbt = TriggerDagRunOperator(
         task_id="trigger_dbt_build",
