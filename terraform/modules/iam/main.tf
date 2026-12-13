@@ -39,9 +39,9 @@ resource "google_project_iam_member" "dbt_bq" {
     "roles/bigquery.jobUser",
     "roles/bigquery.readSessionUser",
   ])
-  project  = var.project_id
-  role     = each.value
-  member   = "serviceAccount:${google_service_account.dbt.email}"
+  project = var.project_id
+  role    = each.value
+  member  = "serviceAccount:${google_service_account.dbt.email}"
 }
 
 output "airflow_sa_email" {
