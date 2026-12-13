@@ -1,0 +1,5 @@
+[sqlfluff]
+dialect = bigquery
+templater = jinja
+max_line_length = 120
+exclude_rules = LT05, AM04, RF01
