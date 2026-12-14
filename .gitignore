@@ -25,3 +25,4 @@ airflow/.env
 data/
 airflow/secrets/
 dbt/.user.yml
+*.pbix
