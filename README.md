@@ -36,7 +36,6 @@ A batch ELT platform on Google Cloud that turns raw e-commerce CSV files into te
 9. [Design decisions](#design-decisions)
 10. [Repository structure](#repository-structure)
 11. [How to run it](#how-to-run-it)
-12. [Limitations and next steps](#limitations-and-next-steps)
 
 ---
 
@@ -235,17 +234,10 @@ dbt docs generate --profiles-dir . && dbt docs serve --profiles-dir .
 cd terraform && terraform destroy
 ```
 
-## Limitations and next steps
 
-- **Full reload instead of daily increments.** The Olist dataset is a historical snapshot, so every run reloads the same data with `WRITE_TRUNCATE`. It is idempotent, but it does not yet simulate daily arrivals. A next step is to split orders by purchase date so each run loads one day, with backfill.
-- **dbt v2 release candidate.** The project is pinned to `dbt-core 2.0.0rc15` and `dbt-bigquery 1.10.3`. Moving to the stable release is a version bump once available.
-- **Local Airflow.** It runs in Docker Compose with a local credentials mount. A production setup would use a managed Airflow with an attached service account.
-- **Dashboard in progress.** A Power BI report on top of the `marts` dataset is being finished and is not part of this repository yet.
-- **Geolocation data** is loaded into `raw` but not modeled yet.
-- **Terraform is not applied by CD.** This is deliberate (see security choices), but it means infrastructure changes remain a manual, reviewed step.
 
 ## Author
 
 **Chaymae Hanini**
 
-[LinkedIn](https://www.linkedin.com/in/your-profile) · [GitHub](https://github.com/CHAYMAEHANINI)
+[LinkedIn](https://www.linkedin.com/in/chaymae-hanini/) · [GitHub](https://github.com/CHAYMAEHANINI)
