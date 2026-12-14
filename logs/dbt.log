@@ -1,9 +1,0 @@
-==================== 2026-12-14T00:42:29.517948Z | 01a27200-42b3-7250-ab5e-ed4c9ddcd9e3 ====================
-00:42:29.545699 [error]: [Generic (dbt1000)]: dbt docs serve: no data to serve
-
-Information schema not found: ./target\info_schema\v1
-Run `dbt build` or `dbt docs generate` to write it,
-or pass `--target-path <DIR>` pointing at a directory that contains it.
-00:42:30.194397 [info ]: 
-==================== Execution Summary =====================
-Finished 'docs' with 1 error [676ms]
